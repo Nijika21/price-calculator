@@ -1,0 +1,247 @@
+/* Java Edition 1.20.4 GUI primitives: 9-slice stone buttons, bevel panels, and EditBox */
+
+.px-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-mc-display {
+  font-family: var(--font-display);
+}
+
+.font-mc-body {
+  font-family: var(--font-body);
+}
+
+.tabular-nums-mc {
+  font-variant-numeric: tabular-nums;
+}
+
+.mc-panel {
+  background-color: var(--mc-panel-bg);
+  color: var(--mc-text);
+  border: 2px solid var(--mc-panel-border);
+  box-shadow:
+    inset 3px 3px 0 var(--mc-panel-hi),
+    inset -3px -3px 0 var(--mc-panel-lo),
+    0 6px 20px rgba(0, 0, 0, 0.42);
+}
+
+.mc-subpanel {
+  background-color: var(--mc-sub-bg);
+  border: 2px solid var(--mc-sub-lo);
+  box-shadow:
+    inset 2px 2px 0 var(--mc-sub-lo),
+    inset -2px -2px 0 var(--mc-sub-hi);
+}
+
+.mc-divider {
+  height: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--mc-divider-top) 0 1px,
+    var(--mc-divider-bot) 1px 2px
+  );
+}
+
+.mc-heading {
+  font-family: var(--font-display);
+  color: var(--mc-heading);
+  letter-spacing: 0.01em;
+}
+
+.mc-shadow-dark {
+  text-shadow: 2px 2px 0 #141414;
+}
+
+/* 9-slice stone button with press-in physics and hover gated to fine pointers */
+.mc-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #3f3f3f;
+  background-color: #747474;
+  border: 4px solid transparent;
+  border-image-source: url("/textures/mc/button.png");
+  border-image-slice: 2 fill;
+  border-image-width: 4px;
+  border-image-repeat: stretch;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 55ms ease, filter 70ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mc-btn:hover:not(:disabled) {
+    border-image-source: url("/textures/mc/button_highlighted.png");
+    color: #ffffa0;
+  }
+
+  .mc-btn[data-selected="true"]:hover:not(:disabled) {
+    filter: brightness(1.06);
+  }
+}
+
+.mc-btn:active:not(:disabled) {
+  outline: none;
+  transform: translateY(1.5px);
+  border-image-source: url("/textures/mc/button_disabled.png");
+  filter: brightness(0.92);
+}
+
+.mc-btn[data-selected="true"] {
+  outline: none;
+  border-image-source: none;
+  border: 2px solid #141414;
+  background-color: var(--mc-selected-bg);
+  box-shadow:
+    inset 2px 2px 0 var(--mc-selected-hi),
+    inset -2px -2px 0 var(--mc-selected-lo);
+  color: #ffffa0;
+  text-shadow: 2px 2px 0 #262626;
+  transform: translateY(1px);
+}
+
+.mc-btn[data-selected="true"]:active:not(:disabled) {
+  transform: translateY(2px);
+  filter: brightness(0.95);
+}
+
+.mc-btn:disabled {
+  border-image-source: url("/textures/mc/button_disabled.png");
+  color: #a0a0a0;
+  text-shadow: 1px 1px 0 #2a2a2a;
+  cursor: not-allowed;
+}
+
+.mc-btn:focus {
+  outline: none;
+}
+
+.mc-btn:focus-visible {
+  box-shadow: inset 0 0 0 2px #ffffa0;
+}
+
+.mc-btn-square {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0;
+  font-size: 16px;
+}
+
+.mc-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--mc-slot-bg);
+  border: 2px solid transparent;
+  border-top-color: var(--mc-slot-lo);
+  border-left-color: var(--mc-slot-lo);
+  border-right-color: var(--mc-slot-hi);
+  border-bottom-color: var(--mc-slot-hi);
+}
+
+.mc-editbox {
+  display: flex;
+  align-items: center;
+  background-color: var(--mc-input-bg);
+  border: 2px solid var(--mc-input-border);
+  box-shadow: inset 2px 2px 0 #080808;
+  transition: border-color 100ms ease;
+}
+
+.mc-editbox:focus-within {
+  border-color: var(--mc-input-focus);
+}
+
+.mc-editbox input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--mc-input-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+
+.mc-editbox input::placeholder {
+  color: #777777;
+}
+
+.mc-lore-surface {
+  background-color: #16121b;
+  color: #f0eff4;
+  border: 2px solid #09070c;
+  box-shadow:
+    inset 0 0 0 2px #3b2478,
+    inset 0 0 0 4px #211442;
+}
+
+.mc-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-align: left;
+  background-color: var(--mc-panel-bg);
+  border: 2px solid var(--mc-panel-lo);
+  box-shadow:
+    inset 2px 2px 0 var(--mc-panel-hi),
+    inset -2px -2px 0 var(--mc-panel-lo);
+  color: var(--mc-text);
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 55ms ease, background-color 80ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mc-check-row:hover {
+    filter: brightness(1.03);
+  }
+}
+
+.mc-check-row:active {
+  outline: none;
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 2px 2px 0 var(--mc-panel-lo),
+    inset -2px -2px 0 var(--mc-panel-hi);
+}
+
+.mc-check-row[data-checked="true"] {
+  background-color: var(--mc-sub-bg);
+  box-shadow:
+    inset 2px 2px 0 var(--mc-sub-lo),
+    inset -2px -2px 0 var(--mc-sub-hi);
+}
+
+.mc-check-row:focus {
+  outline: none;
+}
+
+.mc-check-row:focus-visible {
+  box-shadow: inset 0 0 0 2px #404040;
+}
+
+.dark .mc-check-row:focus-visible {
+  box-shadow: inset 0 0 0 2px #ffffa0;
+}

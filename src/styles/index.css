@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "./java-gui.css";
+@import "./print.css";
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("/fonts/Monocraft.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Monocraft";
+  src: url("/fonts/Monocraft-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Miracode";
+  src: url("/fonts/Miracode.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Monocraft", "Miracode", ui-monospace, monospace;
+  --font-body: "Miracode", ui-monospace, "Cascadia Mono", "Consolas", monospace;
+
+  /* Light Mode: Classic Minecraft Java Edition (#C6C6C6) */
+  --mc-panel-bg: #c6c6c6;
+  --mc-panel-hi: #ffffff;
+  --mc-panel-lo: #555555;
+  --mc-panel-border: #000000;
+
+  --mc-sub-bg: #b6b6b6;
+  --mc-sub-hi: #e2e2e2;
+  --mc-sub-lo: #686868;
+
+  --mc-heading: #404040;
+  --mc-text: #2e2e2e;
+  --mc-muted: #525252;
+
+  --mc-divider-top: #555555;
+  --mc-divider-bot: #eeeeee;
+
+  --mc-slot-bg: #8b8b8b;
+  --mc-slot-hi: #ffffff;
+  --mc-slot-lo: #373737;
+
+  --mc-input-bg: #151515;
+  --mc-input-border: #7a7a7a;
+  --mc-input-focus: #d8d8d8;
+  --mc-input-text: #f2f2f2;
+  --mc-input-prefix: #a8a8a8;
+
+  --mc-selected-bg: #585858;
+  --mc-selected-hi: #303030;
+  --mc-selected-lo: #989898;
+}
+
+.dark {
+  /* Dark Mode: Vanilla Tweaks Dark UI (#242424) over Obsidian */
+  --mc-panel-bg: #242424;
+  --mc-panel-hi: #3e3e3e;
+  --mc-panel-lo: #111111;
+  --mc-panel-border: #080808;
+
+  --mc-sub-bg: #1c1c1c;
+  --mc-sub-hi: #323232;
+  --mc-sub-lo: #0e0e0e;
+
+  --mc-heading: #e4e4e4;
+  --mc-text: #d4d4d4;
+  --mc-muted: #9e9e9e;
+
+  --mc-divider-top: #101010;
+  --mc-divider-bot: #383838;
+
+  --mc-slot-bg: #181818;
+  --mc-slot-hi: #3c3c3c;
+  --mc-slot-lo: #0c0c0c;
+
+  --mc-input-bg: #111111;
+  --mc-input-border: #555555;
+  --mc-input-focus: #cccccc;
+  --mc-input-text: #f2f2f2;
+  --mc-input-prefix: #9a9a9a;
+
+  --mc-selected-bg: #36363c;
+  --mc-selected-hi: #141418;
+  --mc-selected-lo: #575760;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+  font-family: var(--font-body);
+  color: var(--mc-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
